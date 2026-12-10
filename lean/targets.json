@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-231612-9517-OddPowerResidueRadicalIdentity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the sequence by\n\n$$a(n)=\\sum_{k=1}^{4n+2}\\bigl(k^{4n+1}\\bmod(2n+1)\\bigr).$$\n\nLet $\\operatorname{rad}(m)$ denote the product of the distinct prime divisors of $m$. Define the rational deficit by\n\n$$D_n=(2n+1)^2-a(n).$$\n\nDoes the following hold for every natural number $n\\ge 1$?\n\n$$D_n>0 \\qquad\\text{and}\\qquad \\operatorname{rad}(2n+1)=\\frac{(2n+1)^2}{D_n}.$$",
+          "title": "The radical identity for an odd-power residue sum",
+          "value": "The identity recovers the product of the distinct prime divisors of every odd modulus greater than one from a finite sum of power residues. Positivity certifies the quotient in the conjecture."
+        },
+        "zh": {
+          "statement": "定义数列\n\n$$a(n)=\\sum_{k=1}^{4n+2}\\bigl(k^{4n+1}\\bmod(2n+1)\\bigr).$$\n\n记 $\\operatorname{rad}(m)$ 为 $m$ 的所有不同素因子的乘积。定义有理数差值\n\n$$D_n=(2n+1)^2-a(n).$$\n\n对每个满足 $n\\ge 1$ 的自然数 $n$，下列两式是否都成立？\n\n$$D_n>0 ,\\qquad \\operatorname{rad}(2n+1)=\\frac{(2n+1)^2}{D_n}.$$",
+          "title": "奇次幂余数和的根基恒等式",
+          "value": "这一恒等式从有限幂余数和恢复每个大于一的奇数模数的不同素因子之积。差值的严格正性保证了猜想中的商有定义。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rui Ferreira"
+        ],
+        "locator": "OEIS A399232, revision 23 (1 September 2026), first comment, sequence definition and offset",
+        "path": "README.md",
+        "prior_credit": "Rui Ferreira proposed the identity in OEIS A399232. The linked TrureTuring proof verifies the rational quotient and the positivity of its denominator.",
+        "revision": "cbf1571d35cc3946844d7eed1e51e1d16b3f6e3b",
+        "sha256": "e8c1dcae2897fef3557e80dde5e335c647e321bf70e6dba8b2013c71853ad606"
+      },
+      "state": "preparing",
+      "target_digest": "4bac46de74aeb780de5f23e505c2c88f7b74848b6062d4646eee72674f630eee"
+    }
+  }
 }
