@@ -24,6 +24,30 @@
           "value": "这一恒等式从有限幂余数和恢复每个大于一的奇数模数的不同素因子之积。差值的严格正性保证了猜想中的商有定义。"
         }
       },
+      "review": {
+        "boundary_cases": "The index starts at one, where the entry gives residue sum six for modulus three. The inclusive interval reaches twice the modulus and therefore includes the terminal zero remainder.",
+        "correspondence": {
+          "conclusion": "The positive rational deficit is the denominator of the displayed quotient. The radical, viewed as a rational number, equals the square of the modulus divided by that deficit.",
+          "correspondence": "Lean uses the same closed index interval, exponent and natural remainder as the source. It casts the modulus and sum before subtracting and pairs the denominator’s positivity with the quotient equality.",
+          "definitions": "The target uses the odd modulus twice the index plus one, sums natural remainders over the closed interval ending at four times the index plus two, and computes the signed deficit in the rationals. The radical is the product of the distinct prime divisors.",
+          "hypotheses": "The natural index is at least one, as required by the sequence offset. This makes the modulus at least three and permits both squarefree and nonsquarefree odd moduli.",
+          "reviewer": "site-review-XfUVrpzgA_z0GJU3U7cJGnp6DqS3zUdPMtQhLW6-eXU",
+          "scope": "The target answers the first comment as a whole. The two additional assertions in the second comment concern squarefreeness and products of consecutive positive integers and are recorded at their own source coordinates.",
+          "source_statement": "The first comment of Rui Ferreira’s OEIS A399232 revision 23 asks whether the sequence satisfies the radical quotient. The entry’s name fixes the residue sum and its offset fixes the starting index."
+        },
+        "dependencies": "The source statement compares the standard radical of a positive integer with a rational quotient. The Lean target uses Mathlib for the radical and finite interval sums. The fixed TrureTuring theorem supplies a proof of the resulting proposition.",
+        "domains": "The index, modulus, summation variable, exponent and natural remainders belong to the natural numbers. Subtraction for the deficit and division for the quotient take place in the rationals.",
+        "evidence": {
+          "audit_sha256": "e527a36205d95679b37ae167e46fd6bdb2b978550216de5e1caff0baac6e0b40",
+          "owner_pull_request": 1,
+          "proposal_sha256": "602952128c5031059ffc4cb952ba6aef44c9caa9d8a65b8793a52a16d74a7011"
+        },
+        "nonvacuity": "The entry supplies the index one with residue sum six and the index four with residue sum fifty-four. The latter uses modulus nine and exemplifies the inclusion of odd nonsquarefree moduli.",
+        "preparer": "site-publication-cbf1571d35cc3946844d7eed1e51e1d16b3f6e3b",
+        "reviewer": "site-review-XfUVrpzgA_z0GJU3U7cJGnp6DqS3zUdPMtQhLW6-eXU",
+        "source_sha256": "e8c1dcae2897fef3557e80dde5e335c647e321bf70e6dba8b2013c71853ad606",
+        "target_digest": "4bac46de74aeb780de5f23e505c2c88f7b74848b6062d4646eee72674f630eee"
+      },
       "source": {
         "authors": [
           "Rui Ferreira"
@@ -34,7 +58,7 @@
         "revision": "cbf1571d35cc3946844d7eed1e51e1d16b3f6e3b",
         "sha256": "e8c1dcae2897fef3557e80dde5e335c647e321bf70e6dba8b2013c71853ad606"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4bac46de74aeb780de5f23e505c2c88f7b74848b6062d4646eee72674f630eee"
     }
   }
