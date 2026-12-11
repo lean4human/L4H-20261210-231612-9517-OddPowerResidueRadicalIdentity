@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One is the first admissible index and zero lies outside the source sequence. The first modulus is three.",
+      "clause": "index-domain",
+      "conclusion": "For every index in that domain, both positivity and the radical quotient are required by the same conclusion.",
+      "definitions": "The first entry of offset one comma one is the starting index. The modulus is twice that natural index plus one.",
+      "dependencies": "Mathlib natural numbers and the standard order express the offset directly. The conjecture provides the universal assertion.",
+      "hypotheses": "The implication assumes exactly that the index is at least one. It imposes no squarefreeness or coprimality condition.",
+      "nonvacuity": "The first published sequence term is six at index one, which gives a concrete instance of the quantified domain.",
+      "quantifiers": "Lean universally quantifies the natural index, so the result applies at every index allowed by the OEIS offset.",
+      "scope_and_credit": "The index range belongs to Rui Ferreira’s sequence in the frozen OEIS entry. The fixed TrureTuring theorem uses that same lower bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are included. The upper endpoint is twice the modulus and contributes a zero remainder.",
+      "clause": "odd-power-residue-sum",
+      "conclusion": "The resulting natural sum is the source sequence value subsequently cast into the rationals for the deficit.",
+      "definitions": "The closed interval runs from one through four times the index plus two. Each term is the least nonnegative remainder of that summation index raised to four times the sequence index plus one, modulo twice the sequence index plus one.",
+      "dependencies": "Mathlib finite closed intervals, natural powers and natural remainder suffice for the literal sum in the sequence name.",
+      "hypotheses": "The domain makes the modulus a positive odd natural number. Natural remainder with this modulus has the least nonnegative convention.",
+      "nonvacuity": "At index one the interval runs from one through six. The first value in the OEIS data is six.",
+      "quantifiers": "For each admissible index, the finite sum contains one term for each natural summation index in the stated interval.",
+      "scope_and_credit": "The sum is copied from the sequence name attributed to Rui Ferreira. The fixed proof uses the same sum in its definition of the sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the first modulus, three, the radical is three. The allowed modulus nine also has radical three.",
+      "clause": "radical",
+      "conclusion": "The cast of the natural radical is the left-hand side of the rational quotient equality in the source comment.",
+      "definitions": "The natural radical is the product of the distinct prime divisors of the modulus. Its value is then interpreted as a rational number for equality.",
+      "dependencies": "Mathlib provides the natural radical under UniqueFactorizationMonoid. The fixed dossier identifies its natural-number interpretation with the product over prime factors.",
+      "hypotheses": "Every modulus in the conclusion is at least three, so its radical is a positive natural number.",
+      "nonvacuity": "The modulus nine has a repeated prime factor, so the distinction between the modulus and the radical genuinely occurs in the domain.",
+      "quantifiers": "At every admissible index, the radical in the conclusion is evaluated at the odd modulus of that index.",
+      "scope_and_credit": "The radical quotient originates in Ferreira’s first comment. Its usual meaning is made explicit in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first index the modulus square is nine and the sequence value is six, giving rational deficit three.",
+      "clause": "rational-deficit",
+      "conclusion": "The signed difference is exactly the denominator in the first OEIS comment and is used for both parts of the conjunction.",
+      "definitions": "The square of the modulus is taken in the rationals and the natural sequence value is cast before subtraction.",
+      "dependencies": "The rational casts preserve the natural modulus and sum, while rational subtraction preserves the sign needed in the conclusion.",
+      "hypotheses": "The index bound makes the modulus positive. Positivity of the resulting deficit is a conclusion and is available for division.",
+      "nonvacuity": "The first published term yields a nonzero deficit, and index four yields a different deficit of twenty-seven.",
+      "quantifiers": "For each permitted natural index the target defines a single rational deficit from that index’s modulus and sequence value.",
+      "scope_and_credit": "The expression in Ferreira’s denominator defines the deficit. The frozen text names it and states its rational interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one, nine divided by the deficit three equals radical three. The same target also covers the nonsquarefree modulus nine.",
+      "clause": "positive-deficit-and-quotient",
+      "conclusion": "Lean asserts strict positivity and the equality with radical on the left. The square of the modulus and its radical are positive, so the ordinary quotient identity already requires a positive denominator.",
+      "definitions": "The quotient divides the rational square of the odd modulus by the signed rational deficit. The natural radical is cast to the rationals.",
+      "dependencies": "Rational division matches the ordinary quotient. The fixed TrureTuring result provides both conjuncts for the identical natural sum.",
+      "hypotheses": "Only the sequence’s index bound is assumed. Positivity of the denominator is one of the two conclusions.",
+      "nonvacuity": "The positive first deficit illustrates the intended nonzero denominator. The asymmetry between positive and zero deficits is expressed by strict inequality.",
+      "quantifiers": "The conjunction applies to every natural index at least one, with both conjuncts asserted for the same index.",
+      "scope_and_credit": "Ferreira’s first OEIS comment is the original conjecture. TrureTuring proves both conjuncts in its fixed result declaration, with the second OEIS comment outside the present target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "602952128c5031059ffc4cb952ba6aef44c9caa9d8a65b8793a52a16d74a7011",
+  "repository": "lean4human/L4H-20261210-231612-9517-OddPowerResidueRadicalIdentity",
+  "reviewer_operation": "site-review-XfUVrpzgA_z0GJU3U7cJGnp6DqS3zUdPMtQhLW6-eXU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A399232 revision 23 gives the complete residue sum in the sequence name, the radical quotient in the first comment, and the natural starting index in the offset. The frozen statement specifies the ordinary radical and the signed rational deficit. For an admissible index the modulus square and radical are positive, so an ordinary equality with the displayed quotient entails a positive denominator. The Lean conjunction also makes division by zero impossible in the interpretation of the identity. The second comment separately states a squarefree criterion and an exclusion of products of consecutive positive integers under nonsquarefreeness. The present review covers the first comment in full. The original conjecture is credited to Rui Ferreira and the fixed formal proof to TrureTuring.",
+  "source_digest": "e8c1dcae2897fef3557e80dde5e335c647e321bf70e6dba8b2013c71853ad606",
+  "target_id": "proposition"
+}

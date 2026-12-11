@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The index $n$ is a natural number with $n\\ge 1$.",
+      "id": "index-domain",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=\\sum_{k=1}^{4n+2}\\bigl(k^{4n+1}\\bmod(2n+1)\\bigr).$$",
+      "id": "odd-power-residue-sum",
+      "lean_fragment": "let m : ℕ := 2 * n + 1\n    let a : ℕ := Finset.sum (Finset.Icc 1 (4 * n + 2)) (fun k => k ^ (4 * n + 1) % m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\operatorname{rad}(m)$ denote the product of the distinct prime divisors of $m$.",
+      "id": "radical",
+      "lean_fragment": "((UniqueFactorizationMonoid.radical m : ℕ) : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the rational deficit by\n\n$$D_n=(2n+1)^2-a(n).$$",
+      "id": "rational-deficit",
+      "lean_fragment": "let deficit : ℚ := (m : ℚ) ^ 2 - (a : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following hold for every natural number $n\\ge 1$?\n\n$$D_n>0 \\qquad\\text{and}\\qquad \\operatorname{rad}(2n+1)=\\frac{(2n+1)^2}{D_n}.$$",
+      "id": "positive-deficit-and-quotient",
+      "lean_fragment": "0 < deficit ∧\n      ((UniqueFactorizationMonoid.radical m : ℕ) : ℚ) = (m : ℚ) ^ 2 / deficit",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cbf1571d35cc3946844d7eed1e51e1d16b3f6e3b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target asks whether the deficit is positive and whether dividing the square of the modulus by that deficit gives the radical for every natural index starting at one. The fixed TrureTuring declaration proves both claims.",
+      "credit": "Rui Ferreira is credited with the conjecture in the first comment of OEIS entry A399232. The source is adapted with credit to Ferreira and the OEIS Foundation Inc. under Creative Commons Attribution ShareAlike 4.0. TrureTuring supplies the formal proof.",
+      "motivation": "The sequence adds least nonnegative residues of an odd power. Ferreira observed that the shortfall from the square of each odd modulus appears to determine the product of its distinct prime factors.",
+      "statement": "Define the sequence by\n\n$$a(n)=\\sum_{k=1}^{4n+2}\\bigl(k^{4n+1}\\bmod(2n+1)\\bigr).$$\n\nLet $\\operatorname{rad}(m)$ denote the product of the distinct prime divisors of $m$. Define the rational deficit by\n\n$$D_n=(2n+1)^2-a(n).$$\n\nDoes the following hold for every natural number $n\\ge 1$?\n\n$$D_n>0 \\qquad\\text{and}\\qquad \\operatorname{rad}(2n+1)=\\frac{(2n+1)^2}{D_n}.$$",
+      "title": "The radical identity for an odd-power residue sum"
+    },
+    "zh": {
+      "contribution": "Lean 命题要求对从一开始的每个自然数下标，证明差值严格为正，并证明模数的平方除以该差值等于模数的根基。固定版本的 TrureTuring 声明证明了这两项结论。",
+      "credit": "猜想归于 Rui Ferreira，见 OEIS 条目 A399232 的第一条评注。题面改编自该条目，按知识共享署名及相同方式共享 4.0 许可署名 Rui Ferreira 和 OEIS Foundation Inc.。TrureTuring 提供形式化证明。",
+      "motivation": "该数列把奇次幂的最小非负余数相加。Ferreira 观察到，将这个和从奇数模数的平方中减去，所得差值似乎可以确定该模数的不同素因子之积。",
+      "statement": "定义数列\n\n$$a(n)=\\sum_{k=1}^{4n+2}\\bigl(k^{4n+1}\\bmod(2n+1)\\bigr).$$\n\n记 $\\operatorname{rad}(m)$ 为 $m$ 的所有不同素因子的乘积。定义有理数差值\n\n$$D_n=(2n+1)^2-a(n).$$\n\n对每个满足 $n\\ge 1$ 的自然数 $n$，下列两式是否都成立？\n\n$$D_n>0 ,\\qquad \\operatorname{rad}(2n+1)=\\frac{(2n+1)^2}{D_n}.$$",
+      "title": "奇次幂余数和的根基恒等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-231612-9517-OddPowerResidueRadicalIdentity",
+  "review_scope": {
+    "boundary_cases": "The index starts at one, where the entry gives residue sum six for modulus three. The inclusive interval reaches twice the modulus and therefore includes the terminal zero remainder.",
+    "correspondence": {
+      "conclusion": "The positive rational deficit is the denominator of the displayed quotient. The radical, viewed as a rational number, equals the square of the modulus divided by that deficit.",
+      "correspondence": "Lean uses the same closed index interval, exponent and natural remainder as the source. It casts the modulus and sum before subtracting and pairs the denominator’s positivity with the quotient equality.",
+      "definitions": "The target uses the odd modulus twice the index plus one, sums natural remainders over the closed interval ending at four times the index plus two, and computes the signed deficit in the rationals. The radical is the product of the distinct prime divisors.",
+      "hypotheses": "The natural index is at least one, as required by the sequence offset. This makes the modulus at least three and permits both squarefree and nonsquarefree odd moduli.",
+      "reviewer": "site-review-XfUVrpzgA_z0GJU3U7cJGnp6DqS3zUdPMtQhLW6-eXU",
+      "scope": "The target answers the first comment as a whole. The two additional assertions in the second comment concern squarefreeness and products of consecutive positive integers and are recorded at their own source coordinates.",
+      "source_statement": "The first comment of Rui Ferreira’s OEIS A399232 revision 23 asks whether the sequence satisfies the radical quotient. The entry’s name fixes the residue sum and its offset fixes the starting index."
+    },
+    "dependencies": "The source statement compares the standard radical of a positive integer with a rational quotient. The Lean target uses Mathlib for the radical and finite interval sums. The fixed TrureTuring theorem supplies a proof of the resulting proposition.",
+    "domains": "The index, modulus, summation variable, exponent and natural remainders belong to the natural numbers. Subtraction for the deficit and division for the quotient take place in the rationals.",
+    "nonvacuity": "The entry supplies the index one with residue sum six and the index four with residue sum fifty-four. The latter uses modulus nine and exemplifies the inclusion of odd nonsquarefree moduli.",
+    "preparer": "site-publication-cbf1571d35cc3946844d7eed1e51e1d16b3f6e3b",
+    "reviewer": "site-review-XfUVrpzgA_z0GJU3U7cJGnp6DqS3zUdPMtQhLW6-eXU",
+    "source_sha256": "e8c1dcae2897fef3557e80dde5e335c647e321bf70e6dba8b2013c71853ad606",
+    "target_digest": "4bac46de74aeb780de5f23e505c2c88f7b74848b6062d4646eee72674f630eee"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rui Ferreira"
+    ],
+    "locator": "OEIS A399232, revision 23 (1 September 2026), first comment, sequence definition and offset",
+    "path": "README.md",
+    "prior_credit": "Rui Ferreira proposed the identity in OEIS A399232. The linked TrureTuring proof verifies the rational quotient and the positivity of its denominator.",
+    "revision": "cbf1571d35cc3946844d7eed1e51e1d16b3f6e3b",
+    "sha256": "e8c1dcae2897fef3557e80dde5e335c647e321bf70e6dba8b2013c71853ad606"
+  },
+  "source_digest": "e8c1dcae2897fef3557e80dde5e335c647e321bf70e6dba8b2013c71853ad606",
+  "sources": {
+    "README.md": {
+      "sha256": "e8c1dcae2897fef3557e80dde5e335c647e321bf70e6dba8b2013c71853ad606"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.Radical.NatInt\nimport Mathlib.Algebra.BigOperators.Intervals\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    let m : ℕ := 2 * n + 1\n    let a : ℕ := Finset.sum (Finset.Icc 1 (4 * n + 2)) (fun k => k ^ (4 * n + 1) % m)\n    let deficit : ℚ := (m : ℚ) ^ 2 - (a : ℚ)\n    0 < deficit ∧\n      ((UniqueFactorizationMonoid.radical m : ℕ) : ℚ) = (m : ℚ) ^ 2 / deficit\n",
+    "state": "preparing",
+    "target_digest": "4bac46de74aeb780de5f23e505c2c88f7b74848b6062d4646eee72674f630eee"
+  },
+  "target_id": "proposition"
+}
